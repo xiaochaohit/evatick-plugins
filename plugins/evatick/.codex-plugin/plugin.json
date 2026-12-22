@@ -1,0 +1,29 @@
+{
+  "name": "evatick",
+  "version": "0.6.1",
+  "description": "连接 evatick 个人研究空间，设计 A 股因子实验，构建选股与择时策略，用对照分析回测、回撤与成交。",
+  "author": {
+    "name": "evatick",
+    "url": "https://quant.evatick.com"
+  },
+  "homepage": "https://quant.evatick.com",
+  "skills": "./skills/",
+  "mcpServers": "./codex.mcp.json",
+  "interface": {
+    "displayName": "evatick",
+    "shortDescription": "设计 A 股因子对照实验，构建选股与择时策略，复盘回测和成交",
+    "longDescription": "通过浏览器授权连接 evatick。把研究想法写成日线因子，用样本内证据比较预测力、衰减和排序相似度。设计横截面选股、逐股择时及组合策略，从收盘目标和成交记录解释回撤与费用。受限 Python 需开启隔离计算。仅按明确请求试算、保存、回测或整理策略，不支持实盘交易。",
+    "developerName": "evatick",
+    "category": "Productivity",
+    "capabilities": ["Interactive", "Write"],
+    "websiteURL": "https://quant.evatick.com",
+    "defaultPrompt": [
+      "低波动能让动量的预测更稳定吗？以 20 日动量为基线，只给研究方案。",
+      "从我收藏的因子中设计等权选股策略，说明每个因子的作用和对照方法，先别回测。",
+      "只读我最近的策略回测，结合仓位、换手和成交解释样本外回撤。"
+    ],
+    "brandColor": "#59D6AD",
+    "composerIcon": "./assets/evatick-mark.svg",
+    "logo": "./assets/evatick-mark.svg"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "evatick",
+  "interface": {
+    "displayName": "evatick"
+  },
+  "plugins": [
+    {
+      "name": "evatick",
+      "source": {
+        "source": "local",
+        "path": "./plugins/evatick"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

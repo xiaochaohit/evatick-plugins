@@ -1,0 +1,6 @@
+.DS_Store
+.codex-attachments/
+.env
+.env.*
+!.env.example
+*.log
