@@ -13,11 +13,13 @@ description: 在 evatick 个人研究空间选因子、设计权重与对照，�
 
 1. 先查 `get_research_context` 确认范围和权限，再查 `get_strategy_context` 获取 `modes`、`kinds`、`fields`、`rules`、`template`、`examples` 和回测 `config`。缺少策略工具时，说明服务版本较旧或当前授权仅覆盖因子。提示确认服务版本并重新授权，停止策略操作。只询问能力时，根据上下文说明能否同时选股和择时，给出例子即停，不提交草稿。
 2. 创建或改写因子本身用 [factor-development](../factor-development/SKILL.md)。分析已有回测、解释评分或比较两条策略用 [strategy-analysis](../strategy-analysis/SKILL.md)。每份定义独立处理，不合并多个策略的资金账户、不操作实盘。
-3. 只列因子时用 `list_factors` 按需分页，注明仅列出各系列最新版本。指定因子用 `get_factor` 核对确切 `versionId`、方向和定义。多项匹配时列出候选，用户指定版本时不擅自替换或升级。横截面和组合模式的选股必须引用当前账号已保存的因子版本。只有未保存的草稿时说明缺口，不代存或将公式、系列 ID、评估 ID 当成版本。逐股择时可直接使用行情表达式。
+3. 只列因子时用 `list_factors` 按需分页，注明仅列出各系列最新版本。指定因子用 `get_factor` 核对确切 `versionId`、方向和定义。多项匹配时列出候选，用户指定版本时不擅自替换或升级。横截面和组合模式的选股必须引用当前账号已保存的因子版本。只有草稿或尚未另存的实验候选时说明缺口，不代存或将公式、实验 ID、系列 ID、评估 ID 当成版本。逐股择时可直接使用行情表达式。
 
 ## 确定信号与股票池
 
-先看用户要比较什么。股票池由 `config.symbols` 指定，持股上限看 `spec.holdCount`，选用了几个因子不能决定信号模式。按服务的 `modes` 和 `examples` 检查需求能否实现。
+按指数当前成分做策略时，按[当前成分选股流程](../../references/research-workflow.md#按当前指数成分选股)读取固定名单，核对缺项和日期。仅将股票代码用于 `config.symbols`，不把来源字段提交给策略工具，不擅自更换基准。
+
+先看用户要比较什么。股票池由 `config.symbols` 指定，复用个人名单时按[研究股票池](../../references/research-workflow.md#先定研究股票池)核对版本。持股上限看 `spec.holdCount`，选用了几个因子不能决定信号模式。按服务的 `modes` 和 `examples` 检查需求能否实现。
 
 | 用户要研究的场景 | 处理方式 |
 | --- | --- |
@@ -41,7 +43,7 @@ description: 在 evatick 个人研究空间选因子、设计权重与对照，�
 
 用户已指定成员和权重时，直接核对可用性并按要求处理。历史评估缺失时提示证据局限，不增加评估门槛或自动重选。只要求设计方案时，不提交草稿。
 
-委托选因子、设计策略或优化规则时，按[对照设计](../../references/research-workflow.md)和[策略研究示例](../../references/strategy-research.md)说明目标、基线和失效条件。选因子时先读对应 `get_factor_report` 的样本内证据，再以 `compare_factors` 的 `is` 窗口核对排序是否重复或抵消。说明每个成员补足什么，给出只增减一项的对照。不要根据样本外结果选因子或调权。只给方案时停在规则和检验计划，不校验、不运行对照。
+委托选因子、设计策略或优化规则时，按[对照设计](../../references/research-workflow.md)和[策略研究示例](../../references/strategy-research.md)说明目标、基线和失效条件。先固定目标股票池，核对证据来自哪个池。按[只取样本内证据](../../references/research-workflow.md#只取样本内证据)查看 `get_factor_context`，支持时对因子列表、版本、`get_factor_report` 和 `compare_factors` 传 `selectionOnly: true`，比较另传 `window: "is"`。核对排序是否重复或抵消，说明每个成员补足什么，给出只增减一项的对照。不要根据样本外结果选因子或调权。只给方案时停在规则和检验计划，不校验、不运行对照。
 
 ### 生成策略定义
 

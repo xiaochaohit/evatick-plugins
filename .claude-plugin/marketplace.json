@@ -10,7 +10,7 @@
     {
       "name": "evatick",
       "source": "./plugins/evatick",
-      "description": "连接 evatick 个人研究空间，设计 A 股因子实验，构建选股与择时策略，用对照分析回测、回撤与成交。"
+      "description": "连接 evatick 个人研究空间，按当前指数成分选股，在不同股票池中检验 A 股因子，构建策略并复盘回测。"
     }
   ]
 }
