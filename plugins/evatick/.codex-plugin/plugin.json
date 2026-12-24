@@ -1,7 +1,7 @@
 {
   "name": "evatick",
-  "version": "0.8.0",
-  "description": "连接 evatick 个人研究空间，按当前指数成分选股，在不同股票池中检验 A 股因子，构建策略并复盘回测。",
+  "version": "0.9.11",
+  "description": "连接 evatick 个人研究空间，按当前指数成分选股，在不同股票池中检验 A 股因子，构建策略、回测并跟踪日频模拟盘。",
   "author": {
     "name": "evatick",
     "url": "https://quant.evatick.com"
@@ -11,8 +11,8 @@
   "mcpServers": "./codex.mcp.json",
   "interface": {
     "displayName": "evatick",
-    "shortDescription": "选定股票池，做 A 股因子实验，构建选股与择时策略，复盘回测和成交",
-    "longDescription": "通过浏览器授权连接 evatick。按当前指数成分或自选名单确定股票池，用样本内证据比较多个因子在不同股票池的表现。运行实验自动留档，因子版本另存。设计横截面选股、逐股择时及组合策略，从收盘目标和成交记录解释回撤与费用。受限 Python 需开启隔离计算。仅按明确请求运行、保存或整理，不支持实盘交易。",
+    "shortDescription": "选定股票池，做 A 股因子实验，构建选股与择时策略，回测并跟踪日频模拟盘",
+    "longDescription": "通过浏览器授权连接 evatick。按当前指数成分或自选名单确定股票池，用样本内证据比较多个因子在不同股票池的表现。运行实验自动留档，因子版本另存。设计横截面选股、逐股择时及组合策略，从收盘目标和成交记录解释回撤与费用。可以先运行不保存的入门对照，再按要求一起保存因子、排名策略和两份报告。日频模拟盘另行启动。受限 Python 需开启隔离计算。仅按明确请求运行、保存或整理，不支持实盘交易。",
     "developerName": "evatick",
     "category": "Productivity",
     "capabilities": ["Interactive", "Write"],
@@ -20,7 +20,7 @@
     "defaultPrompt": [
       "核对沪深300（000300）当前成分股的日期、数量和缺项，以 20 日动量为基线设计低波动动量实验，只给方案。",
       "从我收藏的因子中设计等权选股策略，说明每个因子的作用和对照方法，先别回测。",
-      "只读我最近的策略回测，结合仓位、换手和成交解释样本外回撤。"
+      "跑一次入门对照，看看增加低波动条件后收益和最大回撤怎样变化。不保存到个人库。"
     ],
     "brandColor": "#59D6AD",
     "composerIcon": "./assets/evatick-mark.svg",

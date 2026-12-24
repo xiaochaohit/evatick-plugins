@@ -1,7 +1,7 @@
 {
   "name": "evatick",
-  "version": "0.8.0",
-  "description": "连接 evatick 个人研究空间，按当前指数成分选股，在不同股票池中检验 A 股因子，构建策略并复盘回测。",
+  "version": "0.9.11",
+  "description": "连接 evatick 个人研究空间，按当前指数成分选股，在不同股票池中检验 A 股因子，构建策略、回测并跟踪日频模拟盘。",
   "author": {
     "name": "evatick",
     "url": "https://quant.evatick.com"

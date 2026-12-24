@@ -5,6 +5,8 @@ description: 只读查询 evatick 个人研究空间中的因子实验、收藏�
 
 # 阅读因子评估
 
+用户只要求解读粘贴的汇总指标（包括「复制 AI 复核问题」）时，按[只读用户给出的摘要](../../references/research-workflow.md#只读用户给出的摘要)直接回答。不调用工具，无需登录。
+
 本技能读取和比较已有实验及因子评估。运行实验、采用候选另存、改公式、对照参数或新增评估用 [factor-development](../factor-development/SKILL.md)。委托选因子构建策略用 [strategy-building](../strategy-building/SKILL.md)。查询策略回测与评分用 [strategy-analysis](../strategy-analysis/SKILL.md)。
 
 只询问官方因子时，指引用户到网页「因子研究」→「官方因子」查看。该页只读，收录经官方筛选和验证的因子。MCP 无法查询官方库，不用个人记录或新建模板代替。
